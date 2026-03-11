@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sentra.AI - Retail Security OS
 
-## Getting Started
+Sentra.AI is a mock mobile-first web application designed for retail security managers. It acts as a demo interface for an AI-powered surveillance platform, simulating features like real-time RTSP camera analysis, loitering detection, barcode scanning for inventory management, and store zone monitoring.
 
-First, run the development server:
+This project was built fully responsive, specifically prioritizing mobile design (375px - 430px), featuring a startup-grade UI, smooth animations, and theming.
+
+**Note:** This is a UI prototype/demo and does not perform actual RTSP video streaming or real machine learning analysis. It is designed to illustrate the user experience out in the field.
+
+---
+
+## 📱 Features
+
+- **Dashboard:** At-a-glance store status, alert statistics, and risk distribution progress.
+- **Alert Feed:** Swipe-capable alert cards (Reject / Solve) with risk-level filtering.
+- **Incident Drilldown:** Detailed view of suspicious activity alerts with timeline, mock video playback, and confidence scoring.
+- **Barcode Scanner:** Mock fullscreen camera view with an animated scanning frame and bottom sheet results.
+- **Inventory Tracking:** Categorized inventory view identifying items approaching expiration.
+- **Zone Monitoring:** Interactive 3x2 grid of store sections detailing people counts, average times, and active alerts.
+- **Settings & Theming:** Integrated Light/Dark modes, language selection UI, and notification toggles.
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** [Next.js 15 (App Router)](https://nextjs.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Theming:** [next-themes](https://github.com/pacocoursey/next-themes)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure you have Node.js (v18+) and `npm` installed.
+
+### Installation
+
+1. Clone or download the repository.
+2. Navigate to the project directory:
+   ```bash
+   cd sentra_mobile
+   ```
+3. Install the dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running the App
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*Recommendation:* View this application using Mobile Viewport Emulation in Chrome DevTools (e.g., iPhone 14 Pro size) for the optimal intended experience. On a desktop browser, the interface is styled to center in a mobile-proportioned container.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📂 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+sentra_mobile/
+├── app/
+│   ├── alerts/          # Alert Feed & Detail Screens
+│   ├── api/             # Mock Backend Endpoints
+│   ├── inventory/       # Expiration & Inventory Screen
+│   ├── monitor/         # Store Map & Monitoring Screen
+│   ├── scanner/         # Fullscreen Scanner Mock
+│   ├── settings/        # App Preferences & Theme Toggle
+│   ├── globals.css      # Core Tailwind and Theme Variables
+│   ├── layout.tsx       # Root Provider and Mobile Wrapper
+│   └── page.tsx         # Home Dashboard
+├── components/
+│   ├── features/        # High-level specific components (AppHeader, BottomNav)
+│   ├── providers/       # ThemeProvider wrapper
+│   └── ui/              # Base reusable blocks (Button, Card, Badge, etc.)
+└── lib/
+    ├── store.ts         # Global Zustand state definition
+    └── utils.ts         # Utility functions (cn tailwind merge)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Design System
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app utilizes a custom styling scheme based on the technical specification:
+- **Primary:** `#2563EB`
+- **Dark Mode Card Surfaces:** `#111827`
+- **Semantic Colors:** Emerald Green for Success, Amber for Warning, Red for Danger.
+- **Radii:** Consistently uses 20px / 24px border radii for modern soft-cornered aesthetics.
